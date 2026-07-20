@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>questions for beluga — faq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFFDF8; --card: #FCEFC8; --card-shadow: rgba(43, 34, 15, 0.10);
+    --ink: #2B2723; --ink-soft: #6B655B; --orange: #F0932B; --orange-deep: #DD7A0F;
+    --wave: #A9D9F5; --wave-deep: #8FCBEE; --grass: #5C9A66;
+    --cat-body: #E8A33D; --cat-stripe: #C97722; --cat-light: #FFF6E6; --cat-pink: #F3A6A0;
+    --focus: #2B2723; --content-width: min(880px, 92vw);
+  }
+  [data-theme="dark"]{
+    --bg: #1D1A16; --card: #322C21; --card-shadow: rgba(0,0,0,0.35);
+    --ink: #F3EDE1; --ink-soft: #C7BFAF; --orange: #F5A94A; --orange-deep: #FFC170;
+    --wave: #23405A; --wave-deep: #1B3247; --grass: #345E3D;
+    --cat-body: #D9954A; --cat-stripe: #B8752B; --cat-light: #3A3226; --cat-pink: #E28F86;
+    --focus: #F3EDE1;
+  }
+  *{ box-sizing: border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Quicksand',sans-serif; transition:background .35s ease, color .35s ease; overflow-x:hidden; }
+  a, button{ font-family: inherit; }
+  :focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:8px; }
+  .page{ max-width:var(--content-width); margin:0 auto; padding:20px clamp(24px,3vw,44px) 0; position:relative; }
+  .top-bar{ display:flex; align-items:center; gap:18px; padding:6px 0 10px; }
+  .top-bar .spacer{ flex:1; }
+  .icon-btn{ background:none; border:none; padding:6px; cursor:pointer; color:var(--ink); text-decoration:none; display:flex; align-items:center; justify-content:center; border-radius:10px; transition:transform .2s ease, background .2s ease; }
+  .icon-btn:hover{ transform:scale(1.1); background:var(--card); }
+  .icon-btn svg{ width:clamp(28px,2.4vw,36px); height:clamp(28px,2.4vw,36px); display:block; }
+  .back-btn{ display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono',monospace; font-weight:700; font-size:.85rem; color:var(--ink); text-decoration:none; background:var(--card); padding:8px 16px 8px 10px; border-radius:999px; box-shadow:0 6px 14px var(--card-shadow); transition:transform .2s ease; }
+  .back-btn:hover{ transform:translateX(-3px); }
+  .back-btn svg{ width:20px; height:20px; }
+  .hero-title{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(2.6rem,6vw,5.4rem); line-height:1.05; margin:clamp(18px,2vw,30px) 0 10px; letter-spacing:-1px; }
+  .hero-title .accent{ color:var(--orange); }
+  .subtitle{ font-weight:600; color:var(--ink-soft); font-size:clamp(1rem,1.8vw,1.45rem); margin:0 0 clamp(28px,3.5vw,44px); }
+  .section-label{ font-family:'Space Mono',monospace; font-weight:700; font-size:.82rem; letter-spacing:.08em; text-transform:lowercase; color:var(--orange-deep); margin:0 0 14px; }
+
+  .faq-list{ display:flex; flex-direction:column; gap:12px; margin-bottom:clamp(34px,4.5vw,54px); }
+  .faq-item{ background:var(--card); border-radius:18px; padding:4px clamp(18px,2vw,26px); box-shadow:0 8px 18px var(--card-shadow); opacity:0; animation:rowIn .5s ease forwards; }
+  .faq-item:nth-child(1){ animation-delay:.05s; } .faq-item:nth-child(2){ animation-delay:.12s; }
+  .faq-item:nth-child(3){ animation-delay:.19s; } .faq-item:nth-child(4){ animation-delay:.26s; }
+  .faq-item:nth-child(5){ animation-delay:.33s; } .faq-item:nth-child(6){ animation-delay:.40s; }
+  @keyframes rowIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+  .faq-item summary{ cursor:pointer; font-family:'Quicksand',sans-serif; font-weight:700; font-size:clamp(.98rem,1.1vw,1.12rem); padding:18px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-plus{ flex:0 0 auto; width:28px; height:28px; border-radius:50%; background:var(--wave); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:700; transition:transform .25s ease; }
+  .faq-item[open] .faq-plus{ transform:rotate(45deg); background:var(--orange); color:#fff; }
+  .faq-item p{ margin:0 0 20px; color:var(--ink-soft); line-height:1.65; font-size:.95rem; }
+
+  .card-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.8vw,26px); margin-bottom:clamp(40px,5vw,60px); }
+  .card{ background:var(--card); border-radius:clamp(20px,1.8vw,28px); padding:clamp(18px,2vw,30px) 8px clamp(12px,1.5vw,20px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(10px,1vw,16px); text-decoration:none; color:var(--ink); box-shadow:0 8px 18px var(--card-shadow); transition:transform .2s ease, box-shadow .2s ease; }
+  .card:hover{ transform:translateY(-4px) rotate(-1deg); box-shadow:0 14px 22px var(--card-shadow); }
+  .card.current{ box-shadow:0 0 0 3px var(--orange), 0 8px 18px var(--card-shadow); }
+  .card svg{ width:clamp(40px,3.6vw,58px); height:clamp(40px,3.6vw,58px); }
+  .card-label{ font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(.92rem,1.1vw,1.15rem); letter-spacing:.01em; }
+
+  .wave-section{ position:relative; width:100%; line-height:0; margin-top:-6px; }
+  .wave-crest{ position:relative; width:100%; aspect-ratio:1440/220; overflow:hidden; }
+  .wave-crest svg.wave{ position:absolute; top:0; left:0; width:200%; height:100%; display:block; }
+  .wave-back{ fill:var(--wave); opacity:.5; animation:waveScroll 17s linear infinite; }
+  .wave-front{ fill:var(--wave); animation:waveScroll 10s linear infinite reverse; }
+  @keyframes waveScroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .wave-fill{ background:var(--wave-deep); height:clamp(120px,11vw,190px); width:100%; margin-top:-2px; }
+  .wave-inner{ position:absolute; inset:0; max-width:var(--content-width); margin:0 auto; pointer-events:none; }
+  .mascot-wrap{ position:absolute; right:6%; bottom:clamp(14px,1.5vw,24px); width:clamp(110px,16%,200px); z-index:3; pointer-events:auto; animation:bob 3.2s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+  .mascot-wrap svg{ width:100%; height:auto; display:block; }
+  @media (prefers-reduced-motion: reduce){ .faq-item, .mascot-wrap, .wave-back, .wave-front{ animation:none !important; opacity:1 !important; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="top-bar">
+    <a class="back-btn" href="portfolio.html" title="Back to home" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      home
+    </a>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeToggle" title="Toggle light / dark mode" aria-label="Toggle light and dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.6"/><line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/>
+        <line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/>
+        <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+        <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="soundToggle" title="Toggle sound on / off" aria-label="Toggle sound on and off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="soundWaves" d="M17 9c1.2 1 1.2 5 0 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <h1 class="hero-title">questions for <span class="accent">beluga</span></h1>
+  <p class="subtitle">the stuff people ask most</p>
+
+  <p class="section-label">✎ tap to expand</p>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>what tools do you use?<span class="faq-plus">+</span></summary>
+      <p>Mostly Ibis paint for illustration, After Effects for motion, and My xbox + VS Code + my phone for anything on the development side.</p>
+    </details>
+    <details class="faq-item">
+      <summary>do you like chicken nuggets?<span class="faq-plus">+</span></summary>
+      <p>Yes :3<p>
+    </details>
+    <details class="faq-item">
+      <summary>can i use your Github Projects/Repository's for my project?<span class="faq-plus">+</span></summary>
+      <p>Personal, non-commercial use is generally fine with credit. For anything commercial, send a quick message first so we can sort out licensing.</p>
+    </details>
+    <details class="faq-item">
+      <summary>do you take commissions?<span class="faq-plus">+</span></summary>
+      <p>Occasionally — mostly small character pieces and icon sets. Slots are limited, so early outreach helps.</p>
+    </details>
+    <details class="faq-item">
+      <summary>what's with the cat?<span class="faq-plus">+</span></summary>
+      <p>he is official — that cat is the site's mascot, and its name is beluga cuz I'm the mascot lol :P.</p>
+    </details>
+    <details class="faq-item">
+      <summary>how long does a typical project take?<span class="faq-plus">+</span></summary>
+      <p>It really depends on scope — a single Project might take days, while a full good GitHub project can take weeks,even months And years!</p>
+    </details>
+  </div>
+
+  <p class="section-label">✎ keep exploring</p>
+  <nav class="card-grid" aria-label="Portfolio sections">
+    <a class="card" href="about.html" title="Who beluga is">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c9 0 16 6 16 13.5S33 35 24 35c-1.8 0-3.5-.2-5-.6L11 38l2-7C9.6 28.3 8 25.1 8 21.5 8 14 15 8 24 8z"/><line x1="24" y1="17" x2="24" y2="17.2"/><line x1="24" y1="21" x2="24" y2="28"/></svg>
+      <span class="card-label">about</span>
+    </a>
+    <a class="card" href="links.html" title="Where to find beluga online">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="20" width="15" height="10" rx="5" transform="rotate(-40 14.5 25)"/><rect x="26" y="18" width="15" height="10" rx="5" transform="rotate(-40 33.5 23)"/><line x1="20" y1="28" x2="28" y2="20"/></svg>
+      <span class="card-label">links</span>
+    </a>
+    <a class="card" href="work.html" title="Selected work and projects">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20l3-8h30l3 8"/><path d="M6 20h36v14a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V20z"/><path d="M17 24h10"/></svg>
+      <span class="card-label">work</span>
+    </a>
+    <a class="card current" href="faq.html" aria-current="page" title="You're here">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h16l7 7v29a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M29 5v7h7"/><path d="M20.5 22a3.5 3.5 0 1 1 5 3.2c-1.3.6-2 1.3-2 2.6" stroke-width="2.6"/><line x1="23.5" y1="31.5" x2="23.5" y2="31.6" stroke-width="3"/></svg>
+      <span class="card-label">faq</span>
+    </a>
+    <a class="card" href="contact.html" title="Get in touch with beluga">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="38" height="26" rx="3"/><path d="M5 14l19 14L43 14"/><circle cx="24" cy="30" r="6"/><path d="M27 30a3 3 0 1 1-3-3c1.8 0 3 1 3 2.6 0 1 .5 1.6 1.3 1.6" stroke-width="2"/></svg>
+      <span class="card-label">contact</span>
+    </a>
+    <a class="card star-card" href="downloads.html" title="Freebies and downloads">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M24 6l5.4 11.4L42 19l-9 8.6L35.4 40 24 33.6 12.6 40 15 27.6 6 19l12.6-1.6L24 6z" fill="var(--orange)" stroke="var(--orange-deep)"/><path d="M19.5 24.5c1 1.4 2.5 2.2 4.5 2.2s3.5-.8 4.5-2.2" stroke="var(--ink)" stroke-width="2.2"/><line x1="19" y1="20.5" x2="19" y2="20.6" stroke="var(--ink)" stroke-width="2.6"/><line x1="29" y1="20.5" x2="29" y2="20.6" stroke="var(--ink)" stroke-width="2.6"/></svg>
+      <span class="card-label">downloads</span>
+    </a>
+  </nav>
+</div>
+
+<div class="wave-section" aria-hidden="true">
+  <div class="wave-crest">
+    <svg class="wave wave-back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path id="waveBackPath" d="M0,140 C240,90 480,190 720,140 C960,90 1200,190 1440,140 L1440,220 L0,220 Z"></path>
+      <use href="#waveBackPath" x="1440"></use>
+    </svg>
+    <svg class="wave wave-front" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path id="waveFrontPath" d="M0,120 C200,170 400,70 720,120 C1040,170 1240,70 1440,120 L1440,220 L0,220 Z"></path>
+      <use href="#waveFrontPath" x="1440"></use>
+    </svg>
+  </div>
+  <div class="wave-fill"></div>
+  <div class="wave-inner">
+    <div class="mascot-wrap">
+    <svg viewBox="0 0 160 160">
+      <ellipse cx="80" cy="140" rx="46" ry="10" fill="var(--grass)"/>
+      <path d="M106 132 Q140 130 138 95 Q136 74 116 78" fill="none" stroke="var(--cat-body)" stroke-width="15" stroke-linecap="round"/>
+      <ellipse cx="80" cy="112" rx="34" ry="32" fill="var(--cat-body)"/>
+      <ellipse cx="80" cy="122" rx="15" ry="19" fill="var(--cat-light)"/>
+      <ellipse cx="67" cy="141" rx="8" ry="6" fill="var(--cat-light)"/>
+      <ellipse cx="93" cy="141" rx="8" ry="6" fill="var(--cat-light)"/>
+      <path d="M58 56 L49 32 L72 51 Z" fill="var(--cat-body)"/>
+      <path d="M60 51 L55 39 L68 49 Z" fill="var(--cat-pink)"/>
+      <path d="M102 56 L111 32 L88 51 Z" fill="var(--cat-body)"/>
+      <path d="M100 51 L105 39 L92 49 Z" fill="var(--cat-pink)"/>
+      <circle cx="80" cy="72" r="26" fill="var(--cat-body)"/>
+      <ellipse cx="80" cy="80" rx="14" ry="10" fill="var(--cat-light)"/>
+      <path d="M70 48 L73 56" stroke="var(--cat-stripe)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M80 45 L80 54" stroke="var(--cat-stripe)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M90 48 L87 56" stroke="var(--cat-stripe)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="58" cy="82" r="6" fill="var(--orange)" opacity="0.5"/>
+      <circle cx="102" cy="82" r="6" fill="var(--orange)" opacity="0.5"/>
+      <path d="M68 68c2 3 5 3 7 0" stroke="#2B2723" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M85 68c2 3 5 3 7 0" stroke="#2B2723" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M77 78 L83 78 L80 82 Z" fill="var(--cat-pink)"/>
+      <path d="M80 82 Q75 88 69 84" stroke="#2B2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M80 82 Q85 88 91 84" stroke="#2B2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <line x1="50" y1="76" x2="32" y2="72" stroke="#2B2723" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="50" y1="82" x2="32" y2="85" stroke="#2B2723" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="110" y1="76" x2="128" y2="72" stroke="#2B2723" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="110" y1="82" x2="128" y2="85" stroke="#2B2723" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="Background.mp3" loop preload="auto" style="display:none"></audio>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+  const bgMusic = document.getElementById('bgMusic');
+  const BG_VOLUME = 0.18;
+  bgMusic.volume = BG_VOLUME;
+  let soundOn = true;
+  function startMusic(){
+    if (!soundOn) return;
+    bgMusic.play().catch(() => {
+      const resume = () => { bgMusic.play().catch(() => {}); };
+      document.addEventListener('click', resume, { once:true });
+      document.addEventListener('keydown', resume, { once:true });
+    });
+  }
+  startMusic();
+  const soundToggle = document.getElementById('soundToggle');
+  const soundWaves = document.getElementById('soundWaves');
+  soundToggle.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundWaves.setAttribute('d', soundOn ? 'M17 9c1.2 1 1.2 5 0 6' : 'M17 10l5 5M22 10l-5 5');
+    soundToggle.setAttribute('title', soundOn ? 'Mute background music' : 'Unmute background music');
+    soundToggle.setAttribute('aria-label', soundOn ? 'Mute background music' : 'Unmute background music');
+    if (soundOn){ bgMusic.volume = BG_VOLUME; startMusic(); } else { bgMusic.pause(); }
+  });
+</script>
+</body>
+</html>
